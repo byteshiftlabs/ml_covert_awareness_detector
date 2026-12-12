@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![CI](https://github.com/byteshiftlabs/ml_covert_awareness_detector/actions/workflows/ci.yml/badge.svg)](https://github.com/byteshiftlabs/ml_covert_awareness_detector/actions/workflows/ci.yml)
-[![DOI](https://img.shields.io/badge/Dataset-OpenNeuro%20ds006623-orange.svg)](https://openneuro.org/datasets/ds006623)
+[![Dataset](https://img.shields.io/badge/Dataset-OpenNeuro%20ds006623-orange.svg)](https://openneuro.org/datasets/ds006623)
 
 Machine learning pipeline for studying covert-awareness-related fMRI functional
 connectivity during anesthesia.
@@ -14,7 +14,7 @@ connectivity during anesthesia.
 
 This repository contains a Python research pipeline built on the [Michigan Human Anesthesia fMRI Dataset](https://openneuro.org/datasets/ds006623) (OpenNeuro ds006623).
 
-It does **not** reproduce the 2018 paper's main task-fMRI analysis. Instead, it trains a separate connectivity-based classifier on the public derivatives.
+It does **not** reproduce the main task-fMRI analysis of [Huang et al. (2018)](https://doi.org/10.1038/s41598-018-31436-z). Instead, it trains a separate connectivity-based classifier on the public derivatives.
 
 The ISD feature is a Python approximation based on the linked MATLAB reference. It keeps the same basic idea, `efficiency - clustering`, but the graph calculations are simpler, so the values will not exactly match the MATLAB/BCT output.
 
@@ -83,7 +83,7 @@ We use **XGBoost**, a powerful machine learning algorithm that builds an "ensemb
 **Leave-One-Subject-Out Cross-Validation**: We train the model on data from all subjects except one, then test it on the left-out subject. We repeat this for every subject. This ensures the model learns general patterns about consciousness, not just memorizing specific individuals' brain signatures.
 
 ### 5. Prediction
-Give the trained model a new brain scan, and it outputs a probability: how likely is this person to be conscious or unconscious? The model draws on the full set of features it learned during training—connectivity patterns compressed via PCA, ISD metrics, and network summary statistics—to make its prediction.
+Each held-out scan gets a probability of being conscious. Training writes the metrics to `results/`; it does not save a model, and there is no script for predicting on new scans. The decision threshold is chosen on the pooled held-out predictions.
 
 
 ## Project Structure
@@ -150,7 +150,7 @@ For installation details and longer documentation, see [docs/](docs/) and [docs/
 
 ```bibtex
 @article{huang2018covert,
-  title     = {Brain imaging reveals covert consciousness during behavioral unresponsiveness},
+  title     = {Brain imaging reveals covert consciousness during behavioral unresponsiveness induced by propofol},
   author    = {Huang, Zirui and others},
   journal   = {Scientific Reports},
   volume    = {8},
